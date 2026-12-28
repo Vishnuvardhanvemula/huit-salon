@@ -2156,8 +2156,7 @@ main, section, article, .container {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  transform: scale(1.035);
+  object-position: center 15%;
   display: block;
 }
 
