@@ -274,6 +274,8 @@ function initAcademyEnquiryForms() {
       const email = form.querySelector('[name="email"]').value.trim();
       const course = form.querySelector('[name="course"]').value;
       const batch = form.querySelector('[name="batch"]').value;
+      const experienceEl = form.querySelector('[name="experience"]');
+      const experience = experienceEl ? experienceEl.value : '';
       const message = form.querySelector('[name="message"]').value.trim();
 
       return [
@@ -284,6 +286,7 @@ function initAcademyEnquiryForms() {
         email ? `• Email: ${email}` : '',
         course ? `• Course / Program: ${course}` : '',
         batch ? `• Preferred Batch: ${batch}` : '',
+        experience ? `• Previous Experience: ${experience}` : '',
         message ? `• Message: ${message}` : ''
       ].filter(Boolean).join('\n');
     };
