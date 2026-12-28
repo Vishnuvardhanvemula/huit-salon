@@ -2139,3 +2139,29 @@ main, section, article, .container {
     flex-wrap: wrap;
   }
 }
+
+/* Founder Portraits (about.html & index.html) */
+.founder-portrait-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 360px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--travertine);
+  margin-bottom: 1.35rem;
+  border: 1px solid var(--border);
+}
+
+.founder-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.035);
+  display: block;
+}
+
+.founder-card .founder-portrait-wrap {
+  max-height: 300px;
+  margin-bottom: 1.25rem;
+}
