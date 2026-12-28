@@ -13,13 +13,9 @@ const HUIT_CONFIG = {
 };
 
 const VALID_TIME_SLOTS = [
-  '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM',
-  '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
-  '01:00 PM', '01:30 PM', '02:00 PM', '02:30 PM',
-  '03:00 PM', '03:30 PM', '04:00 PM', '04:30 PM',
-  '05:00 PM', '05:30 PM', '06:00 PM', '06:30 PM',
-  '07:00 PM', '07:30 PM', '08:00 PM', '08:30 PM',
-  '09:00 PM', '09:30 PM', '10:00 PM', '10:15 PM'
+  'Morning (09:00 AM – 12:30 PM)',
+  'Afternoon (12:30 PM – 05:00 PM)',
+  'Evening (05:00 PM – 10:15 PM)'
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -266,18 +262,78 @@ function initInlineBookingForm() {
     feedbackEl: document.getElementById('cBookingFeedback')
   });
 
-  // Prefill Selected Service when redirected from services.html / index.html Book button
+  // Map a specific service name to its matching checkbox category value(s)
+  const getMatchingCategories = (raw) => {
+    const s = (raw || '').toLowerCase();
+    const matches = [];
+    if (!s) return matches;
+
+    // Haircuts & Styling
+    if (/(haircut|skin fade|buzz cut|junior haircut|hair style|styling|blowdry|shampoo set|sleek)/.test(s)) {
+      matches.push('Haircut & Styling');
+    }
+    // Beard & Shaving
+    if (/(beard|shaving|mustache|trimming)/.test(s)) {
+      matches.push('Beard & Grooming');
+    }
+    // Colouring
+    if (/(colour|color|highlight|balayage)/.test(s)) {
+      matches.push('Hair Colouring');
+    }
+    // Treatments
+    if (/(smoothening|straightening|rebonding|botox|keratin|nanoplastia|hair spa|scalp|treatment)/.test(s)) {
+      matches.push('Hair Treatments');
+    }
+    // Skin / Facial
+    if (/(facial|cleanup|skin|grooming)/.test(s) && !/(skin fade|beard|wax|thread|d-tan|bleach|manicure|pedicure)/.test(s)) {
+      matches.push('Facial & Skin Care');
+    }
+    // D-Tan / Bleach
+    if (/(d-tan|dtan|bleach)/.test(s)) {
+      matches.push('D-Tan / Cream Bleach');
+    }
+    // Waxing / Threading
+    if (/(waxing|threading|eyebrow)/.test(s)) {
+      matches.push('Waxing / Threading');
+    }
+    // Manicure & Pedicure
+    if (/(manicure|pedicure|nail)/.test(s)) {
+      matches.push('Manicure & Pedicure');
+    }
+    // Broad category card from index.html ("Skin, Beauty & Grooming")
+    if (s.includes('skin, beauty & grooming')) {
+      return ['Facial & Skin Care'];
+    }
+    return matches;
+  };
+
+  const applyCategorySelection = (serviceText) => {
+    const cats = getMatchingCategories(serviceText);
+    if (!cats.length) return;
+    form.querySelectorAll('input[name="services"]').forEach((cb) => {
+      if (cats.includes(cb.value)) cb.checked = true;
+    });
+  };
+
+  // Prefill Selected Service & auto-check matching category when redirected from Book button
   const params = new URLSearchParams(window.location.search);
   const serviceParam = params.get('service');
   const serviceInput = document.getElementById('cBookService');
   if (serviceParam && serviceInput) {
-    serviceInput.value = serviceParam.trim();
+    const cleaned = serviceParam.trim();
+    serviceInput.value = cleaned;
+    applyCategorySelection(cleaned);
     const salonTab = document.querySelector('[data-tab="salonPane"]');
     if (salonTab) salonTab.click();
     setTimeout(() => {
       serviceInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
       serviceInput.focus();
     }, 150);
+  }
+
+  // Also auto-check matching category as the user types a service name
+  if (serviceInput) {
+    serviceInput.addEventListener('change', () => applyCategorySelection(serviceInput.value));
   }
 }
 
