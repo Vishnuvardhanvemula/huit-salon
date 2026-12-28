@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPlaceholderLinks();
   initBookingModal();
   initFilterGroups();
+  initServiceSearch();
   initAccordions();
   initContactTabs();
   initInlineBookingForm();
@@ -268,47 +269,41 @@ function initInlineBookingForm() {
     const matches = [];
     if (!s) return matches;
 
-    // Haircuts & Styling
-    if (/(haircut|skin fade|buzz cut|junior haircut|hair style|styling|blowdry|shampoo set|sleek)/.test(s)) {
-      matches.push('Haircut & Styling');
+    if (/(haircut|hair trim|blow-dry|hair wash|hair styling|updo|styling)/.test(s) && !/(men’s|men's|boys’|boys')/.test(s)) {
+      matches.push('Hair & Styling');
     }
-    // Beard & Shaving
-    if (/(beard|shaving|mustache|trimming)/.test(s)) {
-      matches.push('Beard & Grooming');
+    if (/(men’s|men's|boys’|boys'|beard|grooming)/.test(s)) {
+      matches.push("Men's Grooming");
     }
-    // Colouring
-    if (/(colour|color|highlight|balayage)/.test(s)) {
-      matches.push('Hair Colouring');
+    if (/(colour|color|balayage|ombré|ombre|highlight|streak|pre-lightening|root colour|face-framing|crazy)/.test(s)) {
+      matches.push('Hair Colour');
     }
-    // Treatments
-    if (/(smoothening|straightening|rebonding|botox|keratin|nanoplastia|hair spa|scalp|treatment)/.test(s)) {
-      matches.push('Hair Treatments');
+    if (/(botox|glatt|smoothing|nanoplastia|keratin treatment|perming)/.test(s)) {
+      matches.push('Texture Treatments');
     }
-    // Skin / Facial
-    if (/(facial|cleanup|skin|grooming)/.test(s) && !/(skin fade|beard|wax|thread|d-tan|bleach|manicure|pedicure)/.test(s)) {
+    if (/(oil massage|hair spa|keratin spa|hair ritual|&done|k18|scalp|anti-hair fall|anti-dandruff)/.test(s)) {
+      matches.push('Hair Spa & Scalp Care');
+    }
+    if (/(clean-up|facial|hydra)/.test(s) && !/korean hair/.test(s)) {
       matches.push('Facial & Skin Care');
     }
-    // D-Tan / Bleach
-    if (/(d-tan|dtan|bleach)/.test(s)) {
-      matches.push('D-Tan / Cream Bleach');
+    if (/(eyebrow|upper lip|lower lip|chin|cheek|neck|sideburn|forehead|wax|de-tan|bleach|bikini|underarm|stomach|abdomen|blouse|arms|legs|full body|full face)/.test(s)) {
+      matches.push('Waxing, Threading & De-Tan');
     }
-    // Waxing / Threading
-    if (/(waxing|threading|eyebrow)/.test(s)) {
-      matches.push('Waxing / Threading');
+    if (/(pedicure|manicure|nail|gel polish|chrome|glitter|acrylic|extension|tip removal|french tips)/.test(s)) {
+      matches.push('Manicure, Pedicure & Nails');
     }
-    // Manicure & Pedicure
-    if (/(manicure|pedicure|nail)/.test(s)) {
-      matches.push('Manicure & Pedicure');
+    if (/(mehendi|makeup|party look|saree|bridal)/.test(s) && !/bridal facial/.test(s)) {
+      matches.push('Makeup & Bridal');
     }
-    // Broad category card from index.html ("Skin, Beauty & Grooming")
-    if (s.includes('skin, beauty & grooming')) {
-      return ['Facial & Skin Care'];
+    if (/(korean hair|reflexology)/.test(s)) {
+      matches.push('Korean Spa & Reflexology');
     }
     return matches;
   };
 
-  const applyCategorySelection = (serviceText) => {
-    const cats = getMatchingCategories(serviceText);
+  const applyCategorySelection = (serviceText, explicitCategory) => {
+    const cats = explicitCategory ? [explicitCategory] : getMatchingCategories(serviceText);
     if (!cats.length) return;
     form.querySelectorAll('input[name="services"]').forEach((cb) => {
       if (cats.includes(cb.value)) cb.checked = true;
@@ -318,11 +313,11 @@ function initInlineBookingForm() {
   // Prefill Selected Service & auto-check matching category when redirected from Book button
   const params = new URLSearchParams(window.location.search);
   const serviceParam = params.get('service');
+  const categoryParam = params.get('category');
   const serviceInput = document.getElementById('cBookService');
-  if (serviceParam && serviceInput) {
-    const cleaned = serviceParam.trim();
-    serviceInput.value = cleaned;
-    applyCategorySelection(cleaned);
+  if ((serviceParam || categoryParam) && serviceInput) {
+    if (serviceParam) serviceInput.value = serviceParam.trim();
+    applyCategorySelection(serviceParam ? serviceParam.trim() : '', categoryParam ? categoryParam.trim() : '');
     const salonTab = document.querySelector('[data-tab="salonPane"]');
     if (salonTab) salonTab.click();
     setTimeout(() => {
@@ -333,8 +328,55 @@ function initInlineBookingForm() {
 
   // Also auto-check matching category as the user types a service name
   if (serviceInput) {
-    serviceInput.addEventListener('change', () => applyCategorySelection(serviceInput.value));
+    serviceInput.addEventListener('change', () => applyCategorySelection(serviceInput.value, ''));
   }
+}
+
+/* Live Search Filter for Complete Service Menu (services.html) */
+function initServiceSearch() {
+  const input = document.getElementById('serviceSearch');
+  const status = document.getElementById('serviceSearchStatus');
+  if (!input) return;
+
+  const groups = Array.from(document.querySelectorAll('.menu-group'));
+
+  const runSearch = () => {
+    const q = input.value.trim().toLowerCase();
+    let visibleItems = 0;
+
+    groups.forEach((group) => {
+      const items = group.querySelectorAll('.menu-row, .detail-card');
+      let groupHits = 0;
+
+      items.forEach((item) => {
+        const hay = (item.getAttribute('data-search') || item.textContent || '').toLowerCase();
+        const match = !q || hay.includes(q);
+        item.classList.toggle('is-hidden', !match);
+        if (match) {
+          groupHits += 1;
+          visibleItems += 1;
+        }
+      });
+
+      // Respect active category filter only when search box is empty
+      if (q) {
+        group.classList.toggle('is-hidden', groupHits === 0);
+      } else {
+        const activeTab = document.querySelector('.filter-tab.is-active');
+        const activeFilter = activeTab ? activeTab.getAttribute('data-filter') : 'all';
+        const cat = group.getAttribute('data-category');
+        group.classList.toggle('is-hidden', activeFilter !== 'all' && cat !== activeFilter);
+      }
+    });
+
+    if (status) {
+      status.textContent = q
+        ? `Showing ${visibleItems} matching ${visibleItems === 1 ? 'service' : 'services'} for "${input.value.trim()}"`
+        : '';
+    }
+  };
+
+  input.addEventListener('input', runSearch);
 }
 
 /* Academy Admission / Fee Enquiry Forms (academy.html & contact.html) */
