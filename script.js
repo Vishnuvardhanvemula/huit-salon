@@ -153,8 +153,12 @@ function wireSalonBookingForm({ form, nameId, phoneId, dateId, timeId, notesId, 
     const date = dateInput ? dateInput.value : '';
     const time = timeSelect ? timeSelect.value : '';
     const notes = document.getElementById(notesId).value.trim();
+    const selectedEl = form.querySelector('[name="selectedService"]');
+    const selectedService = selectedEl ? selectedEl.value.trim() : '';
     const services = Array.from(form.querySelectorAll('input[name="services"]:checked'))
       .map((cb) => cb.value);
+
+    const combined = [selectedService, ...services].filter(Boolean);
 
     return [
       'Hello HUIT Salon & Academy,',
@@ -163,7 +167,8 @@ function wireSalonBookingForm({ form, nameId, phoneId, dateId, timeId, notesId, 
       phone ? `• Phone: ${phone}` : '',
       date ? `• Date: ${date}` : '',
       time ? `• Time Slot: ${time}` : '',
-      services.length ? `• Services: ${services.join(', ')}` : '• Services: Consultation',
+      selectedService ? `• Selected Service: ${selectedService}` : '',
+      services.length ? `• Additional Categories: ${services.join(', ')}` : (!combined.length ? '• Services: Consultation' : ''),
       notes ? `• Notes: ${notes}` : ''
     ].filter(Boolean).join('\n');
   };
@@ -260,6 +265,20 @@ function initInlineBookingForm() {
     copyBtn: document.getElementById('cCopyBookingBtn'),
     feedbackEl: document.getElementById('cBookingFeedback')
   });
+
+  // Prefill Selected Service when redirected from services.html / index.html Book button
+  const params = new URLSearchParams(window.location.search);
+  const serviceParam = params.get('service');
+  const serviceInput = document.getElementById('cBookService');
+  if (serviceParam && serviceInput) {
+    serviceInput.value = serviceParam.trim();
+    const salonTab = document.querySelector('[data-tab="salonPane"]');
+    if (salonTab) salonTab.click();
+    setTimeout(() => {
+      serviceInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      serviceInput.focus();
+    }, 150);
+  }
 }
 
 /* Academy Admission / Fee Enquiry Forms (academy.html & contact.html) */

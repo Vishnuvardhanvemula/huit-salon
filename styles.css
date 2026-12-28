@@ -1376,10 +1376,10 @@ button {
 
 .menu-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: 1.05rem;
+  padding-block: 0.9rem;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1389,13 +1389,11 @@ button {
   color: var(--espresso);
 }
 
-.menu-row__price {
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--bronze-dark);
-  white-space: nowrap;
+.menu-row__book {
+  flex-shrink: 0;
+  padding: 0.46rem 1.05rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
 }
 
 .retail-strip {
