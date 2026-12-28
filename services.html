@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon Services Menu | HUIT Salon &amp; Academy — Kasturi Nagar, Bengaluru</title>
+  <meta
+    name="description"
+    content="Explore unisex haircuts, skin fades, beard grooming, balayage, Hair Botox, Keratin, Nanoplastia, facials, waxing, threading, manicure &amp; pedicure at HUIT Salon &amp; Academy in Kasturi Nagar, Bengaluru."
+  />
+  <link rel="icon" type="image/webp" href="assets/huit-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="HUIT Salon &amp; Academy Home">
+        <img src="assets/huit-logo.webp" alt="HUIT Salon &amp; Academy logo" class="brand__logo" />
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="services.html" class="nav__link is-active">Services</a>
+        <a href="academy.html" class="nav__link">Academy</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="gallery.html" class="nav__link">Gallery</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--primary nav__cta" data-open-booking>Book Salon</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <div class="mobile-nav__links">
+      <a href="index.html" class="mobile-nav__link">Home</a>
+      <a href="services.html" class="mobile-nav__link">Services</a>
+      <a href="academy.html" class="mobile-nav__link">Academy</a>
+      <a href="about.html" class="mobile-nav__link">About</a>
+      <a href="gallery.html" class="mobile-nav__link">Gallery</a>
+      <a href="contact.html" class="mobile-nav__link">Contact</a>
+    </div>
+    <button type="button" class="btn btn--primary" style="width: 100%;" data-open-booking>Book Salon Appointment</button>
+    <p class="mobile-nav__meta">Kasturi Nagar, Bengaluru · Open Daily 09:00 AM – 10:15 PM</p>
+  </div>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Unisex Salon Menu</span>
+        <h1 class="display-title page-hero__title">Crafted around your hair &amp; skin</h1>
+        <p class="page-hero__sub">
+          Every appointment begins with a focused consultation. Exact pricing varies by hair length, density, and product requirement — enquire on WhatsApp or visit our Kasturi Nagar studio.
+        </p>
+      </div>
+    </section>
+
+    <!-- Categorized Service Menu -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="filter-bar" role="tablist" aria-label="Filter salon services" data-filter-group data-filter-target=".menu-group">
+          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="haircuts">Haircuts &amp; Styling</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="beard">Beard &amp; Shaving</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="colour">Colour &amp; Treatments</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="skin">Skin &amp; Grooming</button>
+        </div>
+
+        <!-- 1. Haircuts & Styling -->
+        <div class="menu-group" data-category="haircuts">
+          <div class="menu-group__head">
+            <h2 class="menu-group__title">Haircuts &amp; Styling</h2>
+            <span class="menu-group__count">8 Services</span>
+          </div>
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row__name">Haircut Style</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Skin Fade</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Buzz Cut</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Junior Haircut (under 14)</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Hair Style / Styling</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Haircut &amp; Blowdry</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Shampoo Set with Haircut</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Sleek &amp; Shiny</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+          </div>
+        </div>
+
+        <!-- 2. Beard & Shaving -->
+        <div class="menu-group" data-category="beard">
+          <div class="menu-group__head">
+            <h2 class="menu-group__title">Beard &amp; Shaving</h2>
+            <span class="menu-group__count">4 Services</span>
+          </div>
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row__name">Shaving Style</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Beard Grooming</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Mustache Trimming</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Haircut &amp; Beard Combo</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+          </div>
+        </div>
+
+        <!-- 3. Colouring & Treatments -->
+        <div class="menu-group" data-category="colour">
+          <div class="menu-group__head">
+            <h2 class="menu-group__title">Colouring &amp; Treatments</h2>
+            <span class="menu-group__count">6 Services</span>
+          </div>
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row__name">Hair Colouring</span><span class="menu-row__price">Consultation Required</span></div>
+            <div class="menu-row"><span class="menu-row__name">Highlights &amp; Balayage</span><span class="menu-row__price">Consultation Required</span></div>
+            <div class="menu-row"><span class="menu-row__name">Smoothening / Straightening / Rebonding</span><span class="menu-row__price">Enquire for Hair Length</span></div>
+            <div class="menu-row"><span class="menu-row__name">Hair Botox</span><span class="menu-row__price">Enquire for Hair Length</span></div>
+            <div class="menu-row"><span class="menu-row__name">Keratin &amp; Nanoplastia</span><span class="menu-row__price">Enquire for Hair Length</span></div>
+            <div class="menu-row"><span class="menu-row__name">Hair Spa &amp; Scalp Treatments</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+          </div>
+        </div>
+
+        <!-- 4. Skin, Beauty & Grooming -->
+        <div class="menu-group" data-category="skin">
+          <div class="menu-group__head">
+            <h2 class="menu-group__title">Skin, Beauty &amp; Grooming</h2>
+            <span class="menu-group__count">6 Services</span>
+          </div>
+          <div class="menu-list">
+            <div class="menu-row"><span class="menu-row__name">Facial Treatments &amp; Cleanups</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">D-Tan</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Cream Bleach</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Waxing</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Threading / Eyebrows</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+            <div class="menu-row"><span class="menu-row__name">Manicure &amp; Pedicure</span><span class="menu-row__price">From &#8377;[TBD]</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Retail Haircare Categories -->
+    <section class="section-pad" style="background: var(--cream); border-top: 1px solid var(--border);">
+      <div class="container">
+        <span class="eyebrow">Take-Home Care</span>
+        <h2 class="section-title">Retail haircare carried in studio</h2>
+        <p class="section-lead">
+          Ask our stylists for recommendations tailored to your scalp and colour maintenance. <!-- [PLACEHOLDER: RETAIL_BRANDS] -->
+        </p>
+
+        <div class="retail-strip">
+          <div class="retail-item"><strong>Shampoo</strong><span>Daily &amp; Sulphate-Free</span></div>
+          <div class="retail-item"><strong>Conditioner</strong><span>Hydration &amp; Repair</span></div>
+          <div class="retail-item"><strong>Treatment</strong><span>Masks &amp; Bond Care</span></div>
+          <div class="retail-item"><strong>Styling</strong><span>Serums, Sprays &amp; Hold</span></div>
+          <div class="retail-item"><strong>Tools</strong><span>Brushes &amp; Combs</span></div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+          <button type="button" class="btn btn--whatsapp" data-open-booking>Book Salon on WhatsApp</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/huit-logo.webp" alt="HUIT Salon &amp; Academy" class="footer__logo" />
+          <p class="footer__tagline">Beauty is an art. Science is its foundation. Excellence is our standard.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Explore</h4>
+          <ul class="footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="academy.html">Academy</a></li>
+            <li><a href="about.html">About Founders</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Follow</h4>
+          <ul class="footer__list">
+            <li><a href="#" id="instagramLink" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="#" id="facebookLink" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="#" id="youtubeLink" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="#" id="footerReviewsLink" target="_blank" rel="noopener">Google Reviews</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Kasturi Nagar</h4>
+          <ul class="footer__list">
+            <li>1st Floor, 401, 2nd Main Rd, opp. SBI Bank</li>
+            <li>N.B.F, F Layout, Bengaluru 560043</li>
+            <li>Open Daily: 09:00 AM – 10:15 PM</li>
+            <li><a href="tel:+919731218886">+91 97312 18886</a></li>
+            <li><a href="mailto:info@huitsalonacademy.com">info@huitsalonacademy.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 HUIT Salon &amp; Academy. All rights reserved.</span>
+        <span>Kasturi Nagar, Bengaluru</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919731218886?text=Hello%20HUIT%20Salon%20%26%20Academy%2C%20I%20would%20like%20to%20book%20an%20appointment." class="mobile-wa-fab" target="_blank" rel="noopener">WhatsApp</a>
+
+  <!-- Shared Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal">
+      <button type="button" class="modal__close" id="closeBooking" aria-label="Close booking form">&times;</button>
+      <span class="eyebrow">WhatsApp Booking</span>
+      <h2 class="modal__title" id="bookingTitle">Book Salon Appointment</h2>
+      <p class="modal__sub">Select your preferred slot between 09:00 AM and 10:15 PM. Submitting opens WhatsApp with your request prefilled.</p>
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="bookName">Full Name *</label><input type="text" id="bookName" name="name" placeholder="Your name" required /></div>
+          <div class="field"><label for="bookPhone">Phone Number *</label><input type="tel" id="bookPhone" name="phone" placeholder="+91 98765 43210" required /></div>
+          <div class="field"><label for="bookDate">Preferred Date *</label><input type="date" id="bookDate" name="date" required /></div>
+          <div class="field"><label for="bookTime">Time Slot *</label><select id="bookTime" name="time" required><option value="">Select a time</option></select></div>
+          <div class="field field--full">
+            <label>Service Categories</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-item"><input type="checkbox" name="services" value="Haircut & Styling" /> Haircut &amp; Styling</label>
+              <label class="checkbox-item"><input type="checkbox" name="services" value="Hair Colouring" /> Hair Colouring</label>
+              <label class="checkbox-item"><input type="checkbox" name="services" value="Hair Treatments" /> Hair Treatments</label>
+              <label class="checkbox-item"><input type="checkbox" name="services" value="Facial & Skin Care" /> Facial &amp; Skin Care</label>
+              <label class="checkbox-item"><input type="checkbox" name="services" value="D-Tan / Cream Bleach" /> D-Tan / Cream Bleach</label>
+              <label class="checkbox-item"><input type="checkbox" name="services" value="Waxing / Threading" /> Waxing / Threading</label>
+              <label class="checkbox-item"><input type="checkbox" name="services" value="Beard & Grooming" /> Beard &amp; Grooming</label>
+              <label class="checkbox-item"><input type="checkbox" name="services" value="Manicure & Pedicure" /> Manicure &amp; Pedicure</label>
+            </div>
+          </div>
+          <div class="field field--full"><label for="bookNotes">Optional Notes</label><textarea id="bookNotes" name="notes" rows="2" placeholder="Hair length, preferred stylist, or any request"></textarea></div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn--whatsapp">Send on WhatsApp</button>
+          <button type="button" class="btn btn--outline" id="copyBookingBtn">Copy Message</button>
+        </div>
+        <div class="copy-feedback" id="bookingFeedback" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
