@@ -2164,3 +2164,80 @@ main, section, article, .container {
   max-height: 300px;
   margin-bottom: 1.25rem;
 }
+
+/* ==========================================================================
+   Full-Width Cover Hero Banner (index.html / front-page.php)
+   ========================================================================== */
+.hero--cover {
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--ivory);
+}
+
+.hero-cover {
+  position: relative;
+  width: 100%;
+  background: #14110F;
+  overflow: hidden;
+  max-height: 76vh;
+}
+
+.hero-cover__img {
+  width: 100%;
+  height: auto;
+  max-height: 76vh;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.hero-intro {
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  background: var(--ivory);
+}
+
+.hero-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.hero-intro__title {
+  font-size: clamp(2.35rem, 4.6vw, 3.9rem);
+  line-height: 1.06;
+  margin: 0;
+}
+
+.hero-intro__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--bronze-dark);
+}
+
+.hero-intro__right .hero-copy__sub {
+  margin-bottom: 1.5rem;
+}
+
+.hero-intro__right .hero-actions {
+  margin-bottom: 1.5rem;
+}
+
+.hero-intro__right .hero-meta {
+  padding-top: 1.1rem;
+}
+
+@media (max-width: 1024px) {
+  .hero-intro__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-cover__img {
+    aspect-ratio: 16 / 10;
+    object-position: center 20%;
+  }
+}
