@@ -278,7 +278,7 @@ function initInlineBookingForm() {
     if (/(colour|color|balayage|ombré|ombre|highlight|streak|pre-lightening|root colour|face-framing|crazy)/.test(s)) {
       matches.push('Hair Colour');
     }
-    if (/(botox|glatt|smoothing|nanoplastia|keratin treatment|perming)/.test(s)) {
+    if (/(botox|glatt|smoothing|keratin treatment|perming)/.test(s)) {
       matches.push('Texture Treatments');
     }
     if (/(oil massage|hair spa|keratin spa|hair ritual|&done|k18|scalp|anti-hair fall|anti-dandruff)/.test(s)) {
