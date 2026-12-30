@@ -15,7 +15,7 @@ const HUIT_CONFIG = {
 const VALID_TIME_SLOTS = [
   'Morning (09:00 AM – 12:30 PM)',
   'Afternoon (12:30 PM – 05:00 PM)',
-  'Evening (05:00 PM – 10:15 PM)'
+  'Evening (05:00 PM – 09:30 PM)'
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
