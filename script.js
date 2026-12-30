@@ -9,7 +9,7 @@ const HUIT_CONFIG = {
   googleReviewsUrl: 'https://share.google/uDUKUZwq45a32N0Cm',
   instagramUrl: 'https://www.instagram.com/huit.salon/',
   facebookUrl: '',      // [PLACEHOLDER: FACEBOOK_URL]
-  youtubeUrl: ''        // [PLACEHOLDER: YOUTUBE_URL]
+  youtubeUrl: 'https://www.youtube.com/@HuitSalon'
 };
 
 const VALID_TIME_SLOTS = [
